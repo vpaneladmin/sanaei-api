@@ -1,0 +1,25 @@
+[Unit]
+Description=VPanel Sanaei isolated PHP pool
+After=x-ui.service
+PartOf=vpanel.service
+
+[Service]
+Type=simple
+User=vpanel-api
+Group=vpanel-web
+SupplementaryGroups=vpanel-api
+RuntimeDirectory=vpanel-php
+RuntimeDirectoryMode=0750
+WorkingDirectory=/opt/vpanel-sanaei/current
+ExecStart=/usr/sbin/php-fpm@PHP@ -F -O -y /etc/vpanel-api/php-fpm.conf
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/x-ui /opt/vpanel-sanaei/current/storage
+PrivateTmp=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+UMask=0027

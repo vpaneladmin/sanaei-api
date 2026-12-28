@@ -1,0 +1,15 @@
+[Unit]
+Description=Apply Sanaei client changes to the local panel
+After=x-ui.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/rm -f /run/vpanel-php/restart
+ExecStart=/usr/bin/sleep 1
+ExecStart=/usr/bin/systemctl try-restart x-ui.service
+ExecStart=/usr/bin/systemctl is-active --quiet x-ui.service
+TimeoutStartSec=90
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true

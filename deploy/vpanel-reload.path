@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch for a committed client change
+After=vpanel-php.service
+PartOf=vpanel.service
+
+[Path]
+PathExists=/run/vpanel-php/restart
+Unit=vpanel-reload.service

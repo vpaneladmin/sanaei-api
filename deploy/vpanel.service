@@ -1,0 +1,28 @@
+[Unit]
+Description=VPanel Sanaei HTTP
+Wants=network-online.target vpanel-php.service vpanel-reload.path
+After=network-online.target vpanel-php.service vpanel-reload.path
+
+[Service]
+Type=simple
+User=vpanel-web
+Group=vpanel-web
+RuntimeDirectory=vpanel-web
+RuntimeDirectoryMode=0750
+WorkingDirectory=/run/vpanel-web
+ExecStartPre=/usr/sbin/nginx -t -q -p /run/vpanel-web/ -e stderr -c /etc/vpanel-api/nginx.conf
+ExecStart=/usr/sbin/nginx -p /run/vpanel-web/ -e stderr -c /etc/vpanel-api/nginx.conf
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGQUIT
+TimeoutStopSec=15
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
